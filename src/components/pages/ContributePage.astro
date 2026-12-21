@@ -43,7 +43,7 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
 
 const T = en
   ? {
-      title: 'Contribute · Yuanmingyuan Restoration',
+      title: 'Contribute · Yuanmingyuan Digital Restoration',
       heading: 'Contribute',
       lead: complete
         ? `All ${stats.totalReg} scenes in the 108-scene register are complete${stats.suppCount ? ` (plus ${stats.suppCount} supplementary, ${stats.doneTotal} restored across the site)` : ''} — nothing is left to claim. Corrections, new evidence, historic photographs and 3D refinements are always welcome.`
@@ -54,7 +54,7 @@ const T = en
         ['spec', 'Checklist'],
         ['three-d', '3D'],
         ['photo', 'Photos'],
-        ['list', 'To restore'],
+        ['list', 'Awaiting restoration'],
         ['claimed', 'In progress'],
         ['wall', 'Contributors'],
       ],
@@ -72,7 +72,7 @@ const T = en
       photoLeadPost: ' matter just as much: they calibrate form, ornament and scale, moving a restoration one step from “inferred” toward “documented”. A single 1870s photograph can outdo ten paragraphs of description.',
       photoLink: 'Submit photos →',
       photoLinkNote: "Accepted photos are cited in the scene's evidence",
-      listHeading: complete ? `Scenes to restore (0) — ${stats.totalReg}/${stats.totalReg} register complete` : `Scenes to restore (${available.length})`,
+      listHeading: complete ? `Awaiting restoration (0) — ${stats.totalReg}/${stats.totalReg} register complete` : `Awaiting restoration (${available.length})`,
       doneTitle: `All ${stats.totalReg} register scenes restored (${stats.doneTotal} total)`,
       doneLead: 'Nothing is left unclaimed. Corrections, new evidence, photos and 3D refinements are always welcome.',
       fixLead: 'Pick the kind of fix you have in hand:',
@@ -80,15 +80,15 @@ const T = en
       fixPhoto: 'Submit a photograph →',
       fix3d: 'Improve a 3D model →',
       listLead: `${stats.doneTotal} scenes restored across the site (${stats.doneReg}/${stats.totalReg} in the 108-scene register${stats.suppCount ? ` + ${stats.suppCount} supplementary` : ''}). Filter the ${available.length} remaining register scenes by garden or keyword, locate a site on the map or 3D sandbox, or study nearby restored examples.`,
-      filterAria: 'Filter open scenes by garden',
-      searchLabel: 'Search open scenes',
+      filterAria: 'Filter scenes awaiting restoration by garden',
+      searchLabel: 'Search scenes awaiting restoration',
       searchPlaceholder: 'Search scene, category, #code, or source…',
-      countFmt: (shown, total) => (total === 0 ? 'All restored' : shown === total ? `${total} scenes open` : `${shown} of ${total} matching`),
+      countFmt: (shown, total) => (total === 0 ? 'All restored' : shown === total ? `${total} awaiting restoration` : `${shown} of ${total} matching`),
       locateMap: 'Map & 3D site',
       refNearby: 'Nearby restored:',
       sameSiteTag: 'Same-site note',
-      viewPaired: (name) => `View restored ${name} ↗`,
-      noMatch: 'No open scenes match this filter — try another garden or keyword.',
+      viewPaired: (name) => `View restored ${name} →`,
+      noMatch: 'No scenes awaiting restoration match this filter — try another garden or keyword.',
       claimBtn: 'Claim',
       claimedHeading: `In progress (${claimed.length})`,
       claimedStatus: 'in progress',
@@ -105,7 +105,7 @@ const T = en
       title: '参与共建 · 圆明园数字复原计划',
       heading: '参与共建',
       lead: complete
-        ? `待认领清单已清零——${stats.totalReg} 景体系全部复原完成${stats.suppCount ? `（另含 ${stats.suppCount} 处补充景，全站共已复原 ${stats.doneTotal} 景）` : ''}。仍欢迎纠错、补充新证据与照片、修订三维模型。`
+        ? `待修复清单已清零——${stats.totalReg} 景体系全部复原完成${stats.suppCount ? `（另含 ${stats.suppCount} 处补充景，全站共已复原 ${stats.doneTotal} 景）` : ''}。仍欢迎纠错、补充新证据与照片、修订三维模型。`
         : '不需要会写代码。会用任意 AI 图像工具即可：交一张图、一段提示词、一个出处，就能让一个景点重新出现在地图上。手上有老照片或遗址实拍也一样欢迎——照片本身就能成为复原的考据依据。',
       tocAria: '本页目录',
       toc: [
@@ -133,21 +133,21 @@ const T = en
       photoLinkNote: '收录的照片会出现在对应景点的考据来源中',
       listHeading: complete ? `待修复景点（0）· ${stats.totalReg} 景体系已全部复原` : `待修复景点（${available.length}）`,
       doneTitle: `${stats.totalReg} 景体系全部复原完成（全站共 ${stats.doneTotal} 景）`,
-      doneLead: '没有待认领的景点了。欢迎纠错、补充新证据与照片，或修订三维模型。',
+      doneLead: '没有待修复的景点了。欢迎纠错、补充新证据与照片，或修订三维模型。',
       fixLead: '按你手上的材料选择提交入口：',
       fixRevise: '提出考据修订 →',
       fixPhoto: '提交照片与影像 →',
       fix3d: '提交三维改进 →',
       listLead: `全站已复原 ${stats.doneTotal} 景（108 景体系 ${stats.doneReg} / ${stats.totalReg}${stats.suppCount ? ` + ${stats.suppCount} 处补充景` : ''}）。可按园区或关键词挑选尚余的 ${available.length} 景待修复景点，先点“沙盘/地图定位”查看基座位置，或参考相邻已复原详情页后再认领。`,
-      filterAria: '按园区筛选待认领景点',
-      searchLabel: '搜索待认领景点',
+      filterAria: '按园区筛选待修复景点',
+      searchLabel: '搜索待修复景点',
       searchPlaceholder: '搜景名、分类、#编号或文献出处…',
-      countFmt: (shown, total) => (total === 0 ? '全部已复原' : shown === total ? `共 ${total} 景待认领` : `当前匹配 ${shown} / ${total} 景`),
+      countFmt: (shown, total) => (total === 0 ? '全部已复原' : shown === total ? `共 ${total} 景待修复` : `当前匹配 ${shown} / ${total} 景`),
       locateMap: '沙盘/地图定位',
       refNearby: '参考相邻已复原：',
       sameSiteTag: '同址对照提示',
-      viewPaired: (name) => `查看已复原「${name}」↗`,
-      noMatch: '没有符合条件的待认领景点，试试切换园区或更换关键词。',
+      viewPaired: (name) => `查看已复原「${name}」→`,
+      noMatch: '没有符合条件的待修复景点，试试切换园区或更换关键词。',
       claimBtn: '认领',
       claimedHeading: `认领中（${claimed.length}）`,
       claimedStatus: '认领中',
@@ -356,7 +356,7 @@ const T = en
                         {refs.map((n, ni) => (
                           <>
                             {ni > 0 && <span aria-hidden="true"> / </span>}
-                            <a href={u((en ? 'en/' : '') + `gallery/${n.id}/`)}>{en ? n.en : n.name} ↗</a>
+                            <a href={u((en ? 'en/' : '') + `gallery/${n.id}/`)}>{en ? n.en : n.name} →</a>
                           </>
                         ))}
                       </>
@@ -449,12 +449,12 @@ const T = en
         ? total === 0
           ? 'All restored'
           : shown === total
-            ? `${total} scenes open`
+            ? `${total} awaiting restoration`
             : `${shown} of ${total} matching`
         : total === 0
           ? '全部已复原'
           : shown === total
-            ? `共 ${total} 景待认领`
+            ? `共 ${total} 景待修复`
             : `当前匹配 ${shown} / ${total} 景`;
       if (emptyEl) emptyEl.hidden = shown > 0;
     };
@@ -472,5 +472,11 @@ const T = en
     }
 
     searchEl?.addEventListener('input', applyFilter);
+    searchEl?.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && searchEl.value) {
+        searchEl.value = '';
+        applyFilter();
+      }
+    });
   }
 </script>

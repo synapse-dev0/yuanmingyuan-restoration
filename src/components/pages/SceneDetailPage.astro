@@ -83,7 +83,7 @@ const submitPhotoHref = `${repo}/issues/new?template=submit-photo.yml&title=${en
 
 const T = en
   ? {
-      title: `${scene.en} · Gallery · Yuanmingyuan Restoration`,
+      title: `${scene.en} · Gallery · Yuanmingyuan Digital Restoration`,
       desc: `${scene.en} (${gardenLabel} · ${catLabel}) — ${scene.refEn || scene.ref}. Model: ${scene.modelEn || scene.model}.`,
       back: '← Back to gallery',
       modeImg: 'Photorealistic',
@@ -129,9 +129,9 @@ const T = en
       lbClose: 'Close preview',
       lbOrig: 'Original archive ↗',
       sameSiteTag: 'Same-site note',
-      sameSiteOpenLink: (name) => `Locate open entry “${name}” on map →`,
+      sameSiteOpenLink: (name) => `Locate awaiting entry “${name}” on map →`,
       sameSiteDoneLink: (name) => `View restored “${name}” →`,
-      tierCriteria: 'Criteria ↗',
+      tierCriteria: 'Criteria →',
       basisFallback: 'Reconstructed from the historical references and prompt constraints listed on this page; ornament and secondary proportions are inferred where drawings are lacking.',
       viewsHeading: '3D Orthographic & Reference Views',
       promptHeading: 'Prompt & Script Source',
@@ -218,9 +218,9 @@ const T = en
       lbClose: '关闭大图',
       lbOrig: '查看原始档案 ↗',
       sameSiteTag: '同址对照备注',
-      sameSiteOpenLink: (name) => `在地图查看同址待认领「${name}」→`,
+      sameSiteOpenLink: (name) => `在地图查看同址待修复「${name}」→`,
       sameSiteDoneLink: (name) => `查看同址已复原「${name}」→`,
-      tierCriteria: '分级标准 ↗',
+      tierCriteria: '分级标准 →',
       basisFallback: '依据本页所列历史文献与形制提示词约束复原；图纸未及之处按清代官式建筑规制推演。',
       viewsHeading: '三维多视角底稿',
       promptHeading: '提示词与脚本源码',

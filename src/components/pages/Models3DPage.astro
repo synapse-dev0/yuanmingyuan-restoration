@@ -40,7 +40,7 @@ const authorRows = STANDARD_AUTHORS.map((a) => {
 
 const T = en
   ? {
-      title: '3D Models · Yuanmingyuan Restoration',
+      title: '3D Models · Yuanmingyuan Digital Restoration',
       heading: '3D Models',
       lead: `${items.length} rotatable 3D models built across the site (${stats.doneReg}/${stats.totalReg} in the ${stats.totalReg}-scene register${stats.suppCount ? ` + ${stats.suppCount} supplementary` : ''}). Form and dimensions can be checked; textured with glazed tiles, marble, brick, and timber, and select waterworks include animated fountains.`,
       stdHeading: 'How a 3D restoration is made',
@@ -61,7 +61,7 @@ const T = en
       dlGlb: 'Download GLB',
       dlHero: 'Download main render',
       detailPage: 'Detail page →',
-      submitVer: 'Submit your version →',
+      submitVer: 'Submit your version ↗',
       empty: 'No 3D entries yet. Use the “submit 3D” template to contribute one.',
       stdSummary: 'View 3D restoration standards & reference examples',
       filterGardenAria: 'Filter 3D models by garden',
@@ -104,7 +104,7 @@ const T = en
       dlGlb: '下载 GLB',
       dlHero: '下载主图',
       detailPage: '详情页 →',
-      submitVer: '提交你的版本 →',
+      submitVer: '提交你的版本 ↗',
       empty: '还没有三维条目。欢迎用「提交三维复原」模板投稿。',
       stdSummary: '展开三维复原标准与示范图（正大光明 · 文源阁）',
       filterGardenAria: '按园林筛选三维模型',
@@ -180,15 +180,16 @@ const T = en
     <div class="wrap d3-toolbar-in">
       <div class="d3-filters" role="group" aria-label={T.filterGardenAria}>
         {gardenTabs.map((t, i) => (
-          <button type="button" class="chip ftoggle d3-gbtn" data-garden={t.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <button type="button" class="chip d3-gbtn" data-garden={t.key} aria-pressed={i === 0 ? 'true' : 'false'}>
             {t.label} <span class="d3-gcnt">{t.count}</span>
           </button>
         ))}
+        <span class="fsep" aria-hidden="true"></span>
         <button type="button" class="chip ftoggle" id="d3-hs-only" aria-pressed="false">{T.filterHotspots}</button>
       </div>
       <div class="d3-search-row">
         <input type="search" id="d3-search" class="d3-search" placeholder={T.searchPlaceholder} aria-label={T.searchAria} autocomplete="off" />
-        <span class="d3-count" id="d3-count" aria-live="polite">{`${items.length}${T.unit}`}</span>
+        <span class="d3-count" id="d3-count" aria-live="polite">{en ? `${items.length}/${items.length}` : `${items.length}/${items.length} 景`}</span>
         <button type="button" class="freset" id="d3-reset" hidden>{T.reset}</button>
       </div>
     </div>
@@ -305,6 +306,12 @@ const T = en
       applyD3Filter();
     });
     d3Search?.addEventListener('input', applyD3Filter);
+    d3Search?.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && d3Search.value) {
+        d3Search.value = '';
+        applyD3Filter();
+      }
+    });
     d3Reset?.addEventListener('click', resetD3);
     d3EmptyReset?.addEventListener('click', resetD3);
 

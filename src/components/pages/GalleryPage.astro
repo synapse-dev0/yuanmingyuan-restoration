@@ -30,7 +30,7 @@ const hasSourceId = new Set(
 
 const T = en
   ? {
-      title: 'Gallery · Yuanmingyuan Restoration',
+      title: 'Gallery · Yuanmingyuan Digital Restoration',
       heading: 'Restoration Gallery',
       lead: `${stats.doneTotal} scenes restored across the site (${stats.doneReg}/${stats.totalReg} in the ${stats.totalReg}-scene register${stats.suppCount ? ` + ${stats.suppCount} supplementary` : ''})${has3d ? `, ${has3d} with a rotatable 3D model` : ''}; ${stats.openCount} register scenes still await restoration. Each image cites its reference and model; open any scene for its full detail page.`,
       gardenAria: 'Filter by garden',
@@ -426,11 +426,6 @@ const T = en
       color: var(--muted);
       background: var(--paper);
       pointer-events: none;
-    }
-    .fsearch:focus {
-      outline: 1px solid var(--ink);
-      border-color: var(--ink);
-      background: var(--paper);
     }
     .fsearch:focus + .fsearch-kbd,
     .fsearch:not(:placeholder-shown) + .fsearch-kbd {

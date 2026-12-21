@@ -9,7 +9,7 @@
   "groups": [
     {
       "garden": "圆明园",
-      "en": "Yuanmingyuan",
+      "en": "Yuanming Yuan",
       "count": 48,
       "scenes": [
         {
@@ -336,7 +336,7 @@
           "id": "tongleyuan",
           "order": 41,
           "name": "同乐园",
-          "en": "Tongleyuan",
+          "en": "Tongleyuan Theatre",
           "garden": "圆明园",
           "sceneId": "tongleyuan"
         },
@@ -418,7 +418,8 @@
           "en": "Qian Garden",
           "garden": "长春园",
           "sceneId": "qianyuan",
-          "alias": "茜园"
+          "alias": "茜园",
+          "aliasEn": "Qian Yuan"
         },
         {
           "id": "dequange",
@@ -475,7 +476,8 @@
           "en": "Zelan Tang",
           "garden": "长春园",
           "sceneId": "zelantang",
-          "alias": "爱山楼"
+          "alias": "爱山楼",
+          "aliasEn": "Aishan Lou"
         },
         {
           "id": "zhuanxiangfan",
@@ -484,6 +486,7 @@
           "en": "Zhuanxiang Fan",
           "garden": "长春园",
           "alias": "转湘帆",
+          "aliasEn": "Zhuanxiangfan",
           "sceneId": "zhuanxiangfan"
         },
         {
@@ -493,7 +496,8 @@
           "en": "Lion Grove",
           "garden": "长春园",
           "sceneId": "shizilin",
-          "alias": "七孔闸"
+          "alias": "七孔闸",
+          "aliasEn": "Seven-Arch Sluice"
         },
         {
           "id": "yulinglongguan",
@@ -507,7 +511,7 @@
           "id": "jianyuan",
           "order": 13,
           "name": "鉴园",
-          "en": "Jianyuan",
+          "en": "Jianyuan Garden",
           "garden": "长春园",
           "sceneId": "jianyuan"
         },
@@ -515,7 +519,7 @@
           "id": "ruyuan",
           "order": 14,
           "name": "如园",
-          "en": "Ruyuan",
+          "en": "Ruyuan Garden",
           "garden": "长春园",
           "sceneId": "ruyuan"
         },
@@ -534,7 +538,8 @@
           "en": "Hanjing Tang",
           "garden": "长春园",
           "sceneId": "hanjingtang",
-          "alias": "淳化轩"
+          "alias": "淳化轩",
+          "aliasEn": "Chunhua Xuan"
         },
         {
           "id": "xiaoyoutianyuan",
@@ -567,7 +572,8 @@
           "en": "Water Tower",
           "garden": "长春园",
           "sceneId": "xushuilou",
-          "alias": "线法桥"
+          "alias": "线法桥",
+          "aliasEn": "Xianfa Bridge"
         },
         {
           "id": "huanghuazhen",
@@ -576,7 +582,8 @@
           "en": "Maze (Huanghuazhen)",
           "garden": "长春园",
           "sceneId": "wanhuazhen",
-          "alias": "万花阵"
+          "alias": "万花阵",
+          "aliasEn": "Wanhuazhen"
         },
         {
           "id": "yangquelong",
@@ -712,7 +719,8 @@
           "en": "Lingxu Pavilion",
           "garden": "绮春园",
           "sceneId": "lingxuge",
-          "alias": "凌虚阁"
+          "alias": "凌虚阁",
+          "aliasEn": "Lingxu Ge"
         },
         {
           "id": "changhetang",
@@ -793,7 +801,8 @@
           "en": "Qingxia Zhai",
           "garden": "绮春园",
           "sceneId": "qingxiazhai",
-          "alias": "清夏堂"
+          "alias": "清夏堂",
+          "aliasEn": "Qingxia Tang"
         },
         {
           "id": "hanqiuguan",
@@ -878,7 +887,7 @@
         {
           "id": "songfenglouyue",
           "order": 28,
-          "name": "松风箩月",
+          "name": "松风萝月",
           "en": "Songfeng Luoyue",
           "garden": "绮春园",
           "sceneId": "songfenglouyue"

@@ -23,6 +23,7 @@ const { doneTotal: done, doneReg, suppCount, totalReg, claimedCount: claimed, op
       <h2 id="e404-h2">可能你要找的</h2>
       <ul id="e404-list">
         <li><a id="e404-l-home" href={u('')}>首页</a></li>
+        <li><a id="e404-l-108" href={u('108/')}>108 景总表</a>：<span id="e404-d-108">圆明三园完整名录与进度</span></li>
         <li><a id="e404-l-3d" href={u('3d/')}>三维模型</a>：<span id="e404-d-3d">可旋转三维模型与构件标注</span></li>
         <li><a id="e404-l-method" href={u('method/')}>复原方法</a>：<span id="e404-d-method">证据分级、四步流程、交付规格</span></li>
         <li><a id="e404-l-contrib" href={u('contribute/')}>参与共建</a>：<span id="e404-d-contrib">{openLeft > 0 ? `${openLeft} 景待修复清单` : '全部已复原 · 欢迎纠错'}</span></li>
@@ -33,7 +34,7 @@ const { doneTotal: done, doneReg, suppCount, totalReg, claimedCount: claimed, op
 
   <script is:inline define:vars={{
     done, doneReg, suppCount, totalReg, openLeft, claimed,
-    enHome: u('en/'), enGallery: u('en/gallery/'), en3d: u('en/3d/'), enMethod: u('en/method/'), enContrib: u('en/contribute/'), zhHome: u('')
+    enHome: u('en/'), enGallery: u('en/gallery/'), en108: u('en/108/'), en3d: u('en/3d/'), enMethod: u('en/method/'), enContrib: u('en/contribute/'), zhHome: u('')
   }}>
     (() => {
       try {
@@ -56,7 +57,7 @@ const { doneTotal: done, doneReg, suppCount, totalReg, claimedCount: claimed, op
         set(
           'e404-lead',
           openLeft > 0
-            ? `The address may be mistyped, or this scene has not been restored yet. ${done} scenes are restored across the site (${doneReg}/${totalReg} in the register${suppCount ? ` + ${suppCount} supplementary` : ''}), with ${openLeft} open to claim${claimed ? ` (${claimed} in progress)` : ''}.`
+            ? `The address may be mistyped, or this scene has not been restored yet. ${done} scenes are restored across the site (${doneReg}/${totalReg} in the register${suppCount ? ` + ${suppCount} supplementary` : ''}), with ${openLeft} awaiting restoration${claimed ? ` (${claimed} in progress)` : ''}.`
             : `The address may be mistyped. All ${done} restored scenes (${totalReg}/${totalReg} register${suppCount ? ` + ${suppCount} supplementary` : ''}) are available in the gallery.`,
         );
         set('e404-btn-gallery', 'Browse Gallery', enGallery);
@@ -64,12 +65,14 @@ const { doneTotal: done, doneReg, suppCount, totalReg, claimedCount: claimed, op
         set('e404-btn-en', '中文版首页', zhHome);
         set('e404-h2', 'Where you might want to go');
         set('e404-l-home', 'Home', enHome);
+        set('e404-l-108', '108 Scenes', en108);
+        set('e404-d-108', 'Full three-garden register and progress');
         set('e404-l-3d', '3D Models', en3d);
         set('e404-d-3d', 'Interactive 3D models & component annotations');
         set('e404-l-method', 'Method', enMethod);
         set('e404-d-method', 'Evidence tiers, four steps, delivery spec');
         set('e404-l-contrib', 'Contribute', enContrib);
-        set('e404-d-contrib', openLeft > 0 ? `${openLeft} scenes open to claim` : 'All restored · corrections welcome');
+        set('e404-d-contrib', openLeft > 0 ? `${openLeft} scenes awaiting restoration` : 'All restored · corrections welcome');
         set('e404-l-issues', 'Claims & discussion ↗');
       } catch {}
     })();
