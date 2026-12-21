@@ -24,12 +24,13 @@ const done = all.filter((x) => x.scene && x.scene.status === 'done').length;
 const todo = total - done;
 const pct = Math.round((done / total) * 100);
 const extra = scenes.scenes.filter((s) => s.status === 'done' && !all.some((x) => x.sceneId === s.id));
+const doneTotal = done + extra.length;
 const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
 ---
 <Base
   lang="en"
   title="The 108 Scenes · Yuanmingyuan Digital Restoration"
-  desc={`The complete 108-scene register of the three gardens (Yuanmingyuan 48, Changchun Yuan 30, Qichun Yuan 30) following Bai Rixin's Notes on 108 Scenes: ${done} restored, ${todo} awaiting restoration.`}
+  desc={`The complete 108-scene register of the three gardens (Yuanmingyuan 48, Changchun Yuan 30, Qichun Yuan 30) following Bai Rixin's Notes on 108 Scenes: ${done}/${total} in register restored, ${todo} awaiting restoration; plus ${extra.length} supplementary scenes (${doneTotal} restored across the site).`}
 >
   <section class="s108-hero">
     <div class="wrap">
@@ -43,13 +44,13 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
       <div class="s108-progress">
         <div class="s108-bar"><i style={`width:${pct}%`}></i></div>
         <div class="s108-nums">
-          <span><b>{done}</b> / {total} restored ({pct}%)</span>
+          <span><b>{done}</b> / {total} in register restored ({pct}%)</span>
           <span class="todo-n"><b>{todo}</b> awaiting restoration</span>
         </div>
       </div>
       <p class="small s108-note">
         Note: scene names and grouping are provisionally compiled from public sources; annotations are transcribed from Yuanmingyuan Baijing Tuzhi and related records where available, and marked pending otherwise.
-        {extra.length} earlier restored supplementary scenes outside the 108 register are listed at the end.
+        {extra.length} supplementary restored scenes outside the 108 register are listed at the end ({doneTotal} restored across the site).
       </p>
     </div>
   </section>

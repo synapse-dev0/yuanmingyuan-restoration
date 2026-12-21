@@ -1,12 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import scenes from '../../data/scenes.json';
+import { getSceneStats } from '../../utils/sceneStats.js';
 
 const { lang = 'zh' } = Astro.props;
-const doneReg = scenes.scenes.filter((s) => s.status === 'done' && !s.supplement).length;
-const openCount = scenes.scenes.filter((s) => s.status === 'open').length;
-const totalReg = doneReg + openCount;
-const supplements = scenes.scenes.filter((s) => s.status === 'done' && s.supplement).length;
+const stats = getSceneStats();
+const { doneTotal, doneReg, openCount, totalReg, suppCount: supplements } = stats;
 const en = lang === 'en';
 
 const toc = en
@@ -51,12 +49,12 @@ const T = en
     <div class="complete-banner" role="status">
       {en ? (
         <>
-          <b>108-scene register — {doneReg} / {totalReg} restored, {openCount} awaiting restoration{supplements > 0 ? ` (plus ${supplements} supplementary restored scenes)` : ''}.</b>
+          <b>{doneTotal} scenes restored across the site: {doneReg}/{totalReg} in the 108-scene register ({openCount} awaiting restoration){supplements > 0 ? ` + ${supplements} supplementary` : ''}.</b>
           <span>This page is kept as the method &amp; submission standard; corrections and new restorations are reviewed under the same rules.</span>
         </>
       ) : (
         <>
-          <b>圆明三园 108 景体系——已复原 {doneReg} / {totalReg}，还有 {openCount} 景待修复{supplements > 0 ? `（另 ${supplements} 处补充景已复原）` : ''}。</b>
+          <b>全站共已复原 {doneTotal} 景：圆明三园 108 景体系已复原 {doneReg} / {totalReg}（尚余 {openCount} 景待修复）{supplements > 0 ? `，另含 ${supplements} 处补充景已复原` : ''}。</b>
           <span>本页作为方法与提交标准留档；后续修订与新复原仍按同一标准评审。</span>
         </>
       )}

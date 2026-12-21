@@ -3,6 +3,9 @@ import '../styles/global.css';
 import scenesData from '../data/scenes.json';
 import { tGarden, tCategory } from '../data/i18n.js';
 import { safeJson } from '../utils/cdn.js';
+import { getSceneStats } from '../utils/sceneStats.js';
+
+const stats = getSceneStats();
 
 const base = import.meta.env.BASE_URL;
 const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
@@ -30,7 +33,7 @@ const T = en ? {
   backTopAria: 'Back to top',
   searchLabel: 'Quick scene search',
   searchBtn: 'Search',
-  searchPlaceholder: 'Search 116 scenes by name, garden, type, tier…',
+  searchPlaceholder: `Search all ${stats.totalAll} scenes (${stats.doneTotal} restored / ${stats.openCount} open)…`,
   searchEmpty: 'No matching scenes found.',
   searchCount: (n, total) => `${n} / ${total} scenes`,
   statusDone: 'Restored',
@@ -59,7 +62,7 @@ const T = en ? {
   backTopAria: '返回顶部',
   searchLabel: '全站景观速查',
   searchBtn: '速查',
-  searchPlaceholder: '搜索 116 景景名、拼音、园林、类型、A/B 级…',
+  searchPlaceholder: `搜索全站 ${stats.totalAll} 处景观（已复原 ${stats.doneTotal} 景 / 待修复 ${stats.openCount} 景）…`,
   searchEmpty: '未找到匹配的景观。',
   searchCount: (n, total) => `匹配 ${n} / ${total} 景`,
   statusDone: '已复原',

@@ -1,22 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import scenes from '../data/scenes.json';
-import claimsData from '../data/claims.json';
+import { getSceneStats } from '../utils/sceneStats.js';
 const base = import.meta.env.BASE_URL;
 const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
-const claims = claimsData.claims || {};
-const done = scenes.scenes.filter((s) => s.status === 'done').length;
-const doneReg = scenes.scenes.filter((s) => s.status === 'done' && !s.supplement).length;
-const totalReg = doneReg + scenes.scenes.filter((s) => s.status === 'open').length;
-const open = scenes.scenes.filter((s) => s.status === 'open');
-const claimed = open.filter((s) => claims[s.id]).length;
-const openLeft = open.length - claimed;
+const { doneTotal: done, doneReg, suppCount, totalReg, claimedCount: claimed, openLeft } = getSceneStats();
 ---
 <Base title="404 · 圆明园数字复原计划" desc="这一页还没有复原。回到图册或直接认领一景。">
   <div class="page-head">
     <div class="wrap row">
       <div><p class="kicker">404</p><h1 id="e404-h1">这一页还没有</h1></div>
-      <p id="e404-lead">地址可能写错了。已复原的 {done} 景在图册里{openLeft > 0 ? `，108 景体系中还有 ${openLeft} 景待修复（另有 ${claimed} 景认领中）` : `——108 景体系已全部复原完成`}。</p>
+      <p id="e404-lead">地址可能写错了。全站已复原 {done} 景（含 {totalReg} 景体系 {doneReg} / {totalReg}{suppCount ? ` 与 ${suppCount} 处补充景` : ''}）都在图册里{openLeft > 0 ? `，${totalReg} 景体系尚余 ${openLeft} 景待修复${claimed > 0 ? `（另有 ${claimed} 景认领中）` : ''}` : `——${totalReg} 景体系已全部复原完成`}。</p>
     </div>
   </div>
 
@@ -39,7 +32,7 @@ const openLeft = open.length - claimed;
   </div>
 
   <script is:inline define:vars={{
-    done, openLeft, claimed,
+    done, doneReg, suppCount, totalReg, openLeft, claimed,
     enHome: u('en/'), enGallery: u('en/gallery/'), en3d: u('en/3d/'), enMethod: u('en/method/'), enContrib: u('en/contribute/'), zhHome: u('')
   }}>
     (() => {
@@ -63,8 +56,8 @@ const openLeft = open.length - claimed;
         set(
           'e404-lead',
           openLeft > 0
-            ? `The address may be mistyped, or this scene has not been restored yet. ${done} restored scenes are in the gallery, with ${openLeft} open to claim${claimed ? ` (${claimed} in progress)` : ''}.`
-            : `The address may be mistyped. All ${done} scenes are restored and available in the gallery.`,
+            ? `The address may be mistyped, or this scene has not been restored yet. ${done} scenes are restored across the site (${doneReg}/${totalReg} in the register${suppCount ? ` + ${suppCount} supplementary` : ''}), with ${openLeft} open to claim${claimed ? ` (${claimed} in progress)` : ''}.`
+            : `The address may be mistyped. All ${done} restored scenes (${totalReg}/${totalReg} register${suppCount ? ` + ${suppCount} supplementary` : ''}) are available in the gallery.`,
         );
         set('e404-btn-gallery', 'Browse Gallery', enGallery);
         set('e404-btn-contrib', openLeft > 0 ? 'Claim a scene' : 'Contribute', enContrib);
